@@ -100,7 +100,7 @@ series** in the cloud, which is where most of the constraints come from.
 | `address`       | yes      | integer 0–65535                                      | Register address as the manufacturer documents it.                                                    |
 | `type`          | yes      | `"holding"` \| `"input"` \| `"discrete"` \| `"coil"` | Modbus register type.                                                                                 |
 | `datatype`      | yes      | see [pairing](#datatype--type-pairing)               | What the raw register holds.                                                                          |
-| `swap`          | yes      | `"none"` \| `"byte"` \| `"word "` \| `"word_byte"`   | Byte/word order. Note the trailing space.                                                             |
+| `swap`          | yes      | `"none"` \| `"byte"` \| `"word"` \| `"word_byte"`    | Byte/word order.                                                                                      |
 | `scalingFactor` | no       | float, -1 000 000 … 1 000 000                        | Raw value is multiplied by it and output with **two decimal places**. `0` or absent disables scaling. |
 | `changeOfValue` | no       | number 0–1 000 000                                   | Send immediately when the value moves by at least this much. `0` or absent = off, poll interval only. |
 | `conversion`    | no       | string, max 14 chars                                 | EPL rule key. [See below](#conversion--epl-rules).                                                    |
@@ -137,13 +137,10 @@ The firmware enforces this, and so does the tab:
 | ------------- | ----------------------------- |
 | `"none"`      | no reordering                 |
 | `"byte"`      | swap bytes, `AB` → `BA`       |
-| `"word "`     | swap words, `ABCD` → `CDAB`   |
+| `"word"`      | swap words, `ABCD` → `CDAB`   |
 | `"word_byte"` | reverse both, `ABCD` → `DCBA` |
 
-**`"word "` has a trailing space.** That is the firmware schema, not a typo in
-this document. `"word"` without it is invalid.
-
-`"word "` and `"word_byte"` are **not valid for `int16` and `uint16`** — there
+`"word"` and `"word_byte"` are **not valid for `int16` and `uint16`** — there
 is only one word, so there is nothing to swap. Use `"none"` or `"byte"` there.
 
 ### `conversion` — EPL rules
@@ -272,7 +269,7 @@ JSON — the comments below are for reading only.
         "address": 256,
         "type": "holding",
         "datatype": "int16",
-        "swap": "none", //            "word " is invalid for int16
+        "swap": "none", //            "word" is invalid for int16
         "scalingFactor": 0.1,
         "changeOfValue": 0.5,
         "description": "Sensor 1, cold room",
@@ -351,8 +348,8 @@ Read registers:
 - [ ] every `address` 0–65535
 - [ ] `datatype` matches `type` — `bool` only on `coil` / `discrete`, never on
       `holding` / `input`
-- [ ] `swap` spelled exactly, `"word "` with its trailing space
-- [ ] no `"word "` / `"word_byte"` on `int16` / `uint16`
+- [ ] `swap` spelled exactly: `"none"`, `"byte"`, `"word"` or `"word_byte"`
+- [ ] no `"word"` / `"word_byte"` on `int16` / `uint16`
 - [ ] `scalingFactor` within ±1 000 000, and **absent** on every bitfield
       register
 - [ ] every bitfield register is `uint16`

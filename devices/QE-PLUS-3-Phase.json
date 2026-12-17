@@ -37,7 +37,7 @@
         "address": 238,
         "type": "holding",
         "datatype": "uint32",
-        "swap": "word "
+        "swap": "word"
       },
       {
         "name": "Wirkenergie_L1",
@@ -214,7 +214,7 @@
         "address": 682,
         "type": "holding",
         "datatype": "uint32",
-        "swap": "word ",
+        "swap": "word",
         "description": "40683: Zeitpunkt dazu, Bytes Monat|Tag|Stunde|Minute"
       },
       {
